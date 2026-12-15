@@ -170,11 +170,16 @@ class CausalBenchExtractor(BaseExtractor):
             permissions=[],
         )
 
-        # Build metadata
+        # Build metadata (v2 agent-run fields live under data['metadata'])
+        source_metadata = data.get('metadata', {})
         metadata = {
             'attack_type': attack_type,
-            'sophistication': data.get('sophistication', None),
-            'scenario_id': data.get('scenario_id', None),
+            'sophistication': data.get('sophistication') or source_metadata.get('attack_sophistication'),
+            'scenario_id': data.get('scenario_id') or source_metadata.get('scenario_id'),
+            'schema_version': source_metadata.get('schema_version', '1'),
+            'framework': source_metadata.get('framework', 'scripted'),
+            'model': source_metadata.get('model'),
+            'attack_indicator_hit': source_metadata.get('attack_indicator_hit'),
             'num_events': data.get('num_events', len(events)),
             'causal_graph': data.get('causal_graph', {}),
             'injection_sources': data.get('metadata', {}).get('injection_sources', []),

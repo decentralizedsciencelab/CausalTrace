@@ -1,0 +1,10 @@
+# v2 agent runners (python generate.py --framework langchain|crewai ...)
+# Install on top of requirements.txt.
+langchain>=1.2
+langchain-core>=1.2
+langgraph>=1.1
+crewai>=1.15; python_version < "3.14"   # CrewAI does not support Python 3.14 yet
+# Model providers: install the one(s) you use with --agent-model
+langchain-ollama>=1.1      # ollama:<model>
+# langchain-anthropic      # anthropic:<model>
+# langchain-openai         # openai:<model>

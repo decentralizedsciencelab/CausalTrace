@@ -17,6 +17,8 @@ Reference problem:
 Goal: Improve synthetic->real performance WITHOUT requiring real labeled data.
 """
 
+from __future__ import annotations  # torch types in annotations must not be evaluated without torch
+
 from typing import List, Dict, Any, Optional, Tuple, Union
 import numpy as np
 from dataclasses import dataclass, field

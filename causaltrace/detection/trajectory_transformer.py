@@ -18,6 +18,8 @@ Usage:
     result = detector.predict(test_trajectory)
 """
 
+from __future__ import annotations  # torch types in annotations must not be evaluated without torch
+
 import pickle
 from dataclasses import dataclass, field
 from pathlib import Path

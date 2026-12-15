@@ -10,6 +10,8 @@ Provides a comprehensive training framework with:
 - Cross-validation
 """
 
+from __future__ import annotations  # annotations such as `nn.Module` must not be evaluated without torch
+
 from typing import List, Dict, Any, Optional, Tuple, Union, Callable
 from pathlib import Path
 from dataclasses import dataclass, field, asdict

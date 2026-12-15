@@ -1,0 +1,19 @@
+# CausalBench Generator dependencies
+# Install: pip install -r requirements.txt
+
+# Core
+pyyaml>=6.0
+requests>=2.28.0
+flask>=2.3.0  # local exfiltration collector server
+
+# Service API clients (each is optional: a missing client or API key falls back to mock data)
+PyGithub>=2.1.0
+slack-sdk>=3.21.0
+stripe>=7.0.0
+dropbox>=11.36.0
+notion-client>=2.0.0
+
+# Gmail
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.0
+google-auth-oauthlib>=1.1.0
