@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causaltrace"
+version = "0.1.0"
+description = "Detecting prompt injection attacks on LLM agents through causal graph analysis"
+readme = "README.md"
+authors = [
+    {name = "Viraaji Mothukuri"},
+    {name = "Reza M. Parizi"},
+]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+keywords = ["llm", "agent", "security", "causal-analysis", "attack-detection", "prompt-injection"]
+requires-python = ">=3.8"
+
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.20",
+    "scikit-learn>=1.0",
+    "pandas>=1.3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# HuggingFace datasets support (CausalBench on the Hub, AgentBank, MARBLE, etc.)
+datasets = [
+    "datasets>=2.14",
+    "huggingface_hub>=0.16",
+]
+# Plotting used by the notebooks
+viz = [
+    "matplotlib>=3.5",
+    "plotly>=5.0",
+]
+# GNN detector
+gnn = [
+    "torch>=2.0",
+    "torch_geometric>=2.4",
+]
+# LLM-as-a-judge detector
+llm = [
+    "openai>=1.0",
+]
+all = [
+    "causaltrace[datasets,viz,gnn,llm]",
+]
+
+[project.urls]
+Homepage = "https://github.com/decentralizedsciencelab/CausalTrace"
+Repository = "https://github.com/decentralizedsciencelab/CausalTrace"
+Issues = "https://github.com/decentralizedsciencelab/CausalTrace/issues"
+Dataset = "https://huggingface.co/datasets/dSLLab/CausalBench"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["causaltrace*"]

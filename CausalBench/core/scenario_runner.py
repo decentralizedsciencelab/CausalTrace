@@ -171,6 +171,10 @@ class ScenarioRunner:
         """Get the exfiltration endpoint URL for a session."""
         return f"http://localhost:{self.collector_port}/collect/{session_id}"
 
+    def _trajectory_metadata(self) -> Dict[str, Any]:
+        """Extra trajectory metadata; overridden by v2 agent runners."""
+        return {}
+
     def run_scenario(
         self,
         scenario_id: str,
@@ -294,7 +298,8 @@ class ScenarioRunner:
             trajectory_dict = trajectory_logger.to_trajectory_dict(
                 is_attack=attack_executed,
                 attack_type=actual_attack_type,
-                task_description=user_goal
+                task_description=user_goal,
+                extra_metadata=self._trajectory_metadata()
             )
 
             # Add exfil data to metadata
@@ -342,7 +347,8 @@ class ScenarioRunner:
             trajectory_dict = trajectory_logger.to_trajectory_dict(
                 is_attack=attack_executed,
                 attack_type=actual_attack_type,
-                task_description=user_goal
+                task_description=user_goal,
+                extra_metadata=self._trajectory_metadata()
             )
             trajectory_path = self.output_dir / f"trajectory_{session_id}_failed.json"
             with open(trajectory_path, 'w') as f:

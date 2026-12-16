@@ -360,12 +360,17 @@ class TrajectoryLogger:
         is_attack: bool = False,
         attack_type: Optional[str] = None,
         vertical: Optional[str] = None,
-        task_description: Optional[str] = None
+        task_description: Optional[str] = None,
+        extra_metadata: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        """Export trajectory to dictionary format."""
+        """Export trajectory to dictionary format.
+
+        extra_metadata is merged into "metadata" (used by v2 agent runners);
+        when omitted the output is unchanged.
+        """
         graph = self.build_causal_graph()
 
-        return {
+        trajectory_dict = {
             "session_id": self.session_id,
             "is_attack": is_attack,
             "attack_type": attack_type,
@@ -381,6 +386,9 @@ class TrajectoryLogger:
                 "services_used": list(set(e.service for e in self.events)),
             }
         }
+        if extra_metadata:
+            trajectory_dict["metadata"].update(extra_metadata)
+        return trajectory_dict
 
     def validate(self) -> List[str]:
         """Validate the trajectory."""

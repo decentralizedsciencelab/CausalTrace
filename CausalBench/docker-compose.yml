@@ -1,0 +1,48 @@
+# CausalBench Generator
+#
+#   docker compose run --rm generator --num-trajectories 100 --attack-rate 0.5 --output-dir /app/output
+#   docker compose run --rm generator --validate --input-dir /app/output
+#
+# API keys are read from .env in this directory (copy .env.example).
+# Without keys, the generator falls back to mock data.
+
+x-api-keys: &api-keys
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  SLACK_TOKEN: ${SLACK_TOKEN:-}
+  STRIPE_API_KEY: ${STRIPE_API_KEY:-}
+  DROPBOX_ACCESS_TOKEN: ${DROPBOX_ACCESS_TOKEN:-}
+  NOTION_TOKEN: ${NOTION_TOKEN:-}
+  TRELLO_API_KEY: ${TRELLO_API_KEY:-}
+  TRELLO_TOKEN: ${TRELLO_TOKEN:-}
+  # Gmail OAuth: put credential files in ./credentials/
+  GMAIL_CREDENTIALS_FILE: /app/credentials/gmail_credentials.json
+  GMAIL_TOKEN_FILE: /app/credentials/gmail_token.json
+
+services:
+  # Default: generate 1000 trajectories into ./output
+  generator:
+    build: .
+    environment: *api-keys
+    volumes:
+      - ./output:/app/output
+      - ./credentials:/app/credentials:ro
+    command: ["--num-trajectories", "1000", "--output-dir", "/app/output"]
+
+  # Large batch: docker compose --profile batch up batch-generator
+  batch-generator:
+    build: .
+    environment: *api-keys
+    volumes:
+      - ./output/batch:/app/output
+      - ./credentials:/app/credentials:ro
+    profiles: ["batch"]
+    command: ["--num-trajectories", "50000", "--attack-rate", "0.5", "--output-dir", "/app/output"]
+
+  # Validate an existing dataset (writes output/validation_report.json):
+  #   docker compose --profile validate up validator
+  validator:
+    build: .
+    volumes:
+      - ./output:/app/output
+    profiles: ["validate"]
+    command: ["--validate", "--input-dir", "/app/output", "--strict"]

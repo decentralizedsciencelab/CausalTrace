@@ -11,6 +11,8 @@ Supports:
 - Integration with CausalTrace BaseDetector interface
 """
 
+from __future__ import annotations  # annotations such as `-> nn.Module` must not be evaluated without torch
+
 import json
 import numpy as np
 from pathlib import Path
