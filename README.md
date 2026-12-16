@@ -54,7 +54,7 @@ untrusted sources to sensitive actions, and more). The detectors in `causaltrace
 |---|---|
 | [00_Data_Generation](notebooks/00_Data_Generation.ipynb) | The CausalBench generator: scenarios, CLI, Docker, trajectory format, conversion to graphs |
 | [01_Quickstart](notebooks/01_CausalTrace_Quickstart.ipynb) | Trajectories, graph building, edge rules, graph queries, the 34 features, detectors |
-| [02_Full_Evaluation](notebooks/02_Full_Evaluation.ipynb) | Evaluation on CausalBench: graph files, training, metrics, saving a detector |
+
 
 Start with `01`; it needs no data. `02` runs on `data/sample/` and downloads the full dataset when
 `DOWNLOAD_RELEASE = True`. Use `00` to generate your own trajectories.
